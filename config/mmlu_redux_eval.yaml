@@ -1,0 +1,66 @@
+# MMLU-Redux evaluation (CoT, 5-shot)
+
+defaults:
+  - model: qwen3-4b-instruct-2507
+  - mode: inference
+  - hardware: single_gpu
+  - system_prompt: default_concise
+  - user_prompt: mmlu_cot_5
+  - _self_
+
+experiment:
+  name: "mmlu_redux_eval"
+  seed: 42
+
+dataset:
+  type: "mmlu_redux"
+  dir: "edinburgh-dawg/mmlu-redux"  # HF dataset id; can be overridden via CLI
+  use_modified_db: false
+
+  splits:
+    train: "test"  # MMLU-Redux typically only has test split
+    test: "test"
+    validation: "test"
+
+  instruction_format_settings:
+    use_ambig_instruction: false
+    use_ambig_instruction_simple: false
+    use_disambiguation: false
+
+  processing_options:
+    all_correct_outputs: false
+    format_sql: false
+    data_filter: "both"
+    balance_ambiguous_questions: false
+    balance_strategy: "upsample"
+    balance_seed: 42
+
+  paths:
+    processed: "/logs/processed_datasets"
+
+  output:
+    directory: "/logs/processed_datasets"
+    filename: "mmlu_redux_dataset"
+    save_json: true
+
+mode:
+  pretrained_model_name_or_path: "Qwen/Qwen3-4B-Instruct-2507"
+  output_dir: "./outputs/eval_results/mmlu_redux"
+  output_name: "mmlu_redux_cot_5"
+  max_tokens: 256
+
+  # Few-shot CoT
+  fewshot_num: 5
+
+  metrics:
+    pred_file: null
+    metrics: ["mcq_accuracy"]
+    verbose: true
+
+hydra:
+  run:
+    dir: ${mode.output_dir}
+  sweep:
+    dir: ${mode.output_dir}
+    subdir: ${hydra.job.num}
+  output_subdir: .hydra

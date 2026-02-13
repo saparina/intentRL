@@ -1,0 +1,78 @@
+defaults:
+  # Dataset configuration
+  - dataset: ambrosia_both
+  # Model configuration
+  - model: gemma3_4b_instruct
+  # Mode configuration
+  - mode: grpo_training
+  # Hardware configuration
+  - hardware: single_gpu
+  # Prompt configurations
+  - system_prompt: none
+  - user_prompt: ambrosia_ambig
+  # Override with command line arguments
+  - _self_
+
+# Experiment-specific overrides
+experiment:
+  name: "ambrosia_grpo_colocate_gemma3"
+
+# Override dataset processing to enable grouping
+dataset:
+  processing_options:
+    grouping_mode: "unambig_1_ambig_3_cycle"
+    grouping_seed: 42
+
+# GRPO-specific settings
+mode:
+  output_dir: "/saved-models/intentrl/models/intentrl_ambrosia/grpo_colocate_gemma3_${now:%Y%m%d_%H%M%S}"
+  reward_funcs: ["e2e_recall_precision_mixed_reward"]
+  allfound_reward_model_name: "google/gemma-3-4b-it"
+  template_name: "ambig"
+  train_full_model: true
+  # shuffle_training: false
+
+  num_train_epochs: 5
+  eval_steps: 100
+  save_steps: 400
+  save_only_model: true
+  save_total_limit: 2
+  max_completion_length: 2500
+
+  loss_type: "dapo"
+  mask_truncated_completions: true
+  lr_scheduler_type: "linear"
+  optim: "adamw_torch_fused"
+  learning_rate: 5e-7
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+
+  use_liger_kernel: true
+
+  # vLLM policy generation: colocate mode (in-process vLLM instances)
+  use_vllm: true
+  vllm_mode: "colocate"
+  vllm_tensor_parallel_size: 4           # must evenly divide world size; keep 1 for single-GPU
+  vllm_gpu_memory_utilization: 0.20      # adjust per GPU memory headroom
+  vllm_enable_sleep_mode: false
+
+  # Interpretations control
+  use_interpretations: true
+  max_interpretations: 5
+  check_answer_structure: true
+  min_reasoning: 100
+  interpretations_extraction_mode: "hard"
+
+  # Logging settings
+  logging:
+    wandb_project: "intentrl_ambrosia_grpo"
+    wandb_run_group: "colocate_gemma3"
+  # Hydra configuration
+
+hydra:
+  run:
+    dir: ${mode.output_dir}
+  sweep:
+    dir: ${mode.output_dir}
+    subdir: ${hydra.job.num}
+  output_subdir: .hydra

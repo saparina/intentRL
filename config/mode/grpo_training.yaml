@@ -1,0 +1,102 @@
+# GRPO training mode configuration
+type: "grpo_training"
+seed: 42
+
+# Training hyperparameters (from recipe)
+learning_rate: 3.0e-06
+num_train_epochs: 3
+max_steps: -1
+per_device_train_batch_size: 16
+per_device_eval_batch_size: 16
+gradient_accumulation_steps: 1
+eval_accumulation_steps: 1
+warmup_ratio: 0.1
+weight_decay: 0.01
+loss_type: "dapo"
+mask_truncated_completions: false
+
+# Training optimization
+optim: "adamw_torch"
+lr_scheduler_type: "cosine"
+max_grad_norm: 1.0
+dataloader_pin_memory: false
+
+# Mixed precision and checkpointing
+bf16: true
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# Training logistics
+output_dir: "/saved-models/intentrl/models/grpo_default"
+eval_strategy: "steps"
+save_strategy: "steps"
+save_steps: 400
+save_total_limit: 3
+save_only_model: true
+evaluation_strategy: "steps"
+eval_steps: 100
+do_eval: true
+load_best_model_at_end: false
+overwrite_output_dir: true
+
+# Logging and monitoring
+logging:
+  level: "info"
+  report_to: "wandb"
+  wandb_project: "intentrl_experiments"
+  wandb_run_group: "default"
+  log_completions: true
+  logging_steps: 5
+  logging_strategy: "steps"
+  logging_first_step: true
+
+# Checkpointing
+save_checkpoints: true
+resume_from_checkpoint: null
+push_to_hub: false
+
+
+# GRPO-specific settings
+template_name: "ambig"  # think, ddl, ambig, simple
+max_train_prompt_len: 8192
+max_completion_length: 1024
+eval_dataset_sample_size: 100
+
+# Reward functions
+reward_funcs: ["e2e_recall_precision_mixed_reward"]
+reward_weights: [1.0]
+likelihood_reward_model_name: "Qwen/Qwen3-4B-Instruct-2507"
+allfound_reward_model_name: "Qwen/Qwen3-4B-Instruct-2507"
+interpretations_extraction_mode: "soft"
+
+# Reward function parameters
+cosine_min_value_wrong: 0.0
+cosine_max_value_wrong: -0.5
+cosine_min_value_correct: 0.5
+cosine_max_value_correct: 1.0
+cosine_max_len: 1000
+repetition_n_grams: 3
+repetition_max_penalty: -1.0
+code_language: "python"
+
+# Generation settings
+num_generations: 16
+num_completions_to_print: 0
+log_completions: true
+
+# vLLM settings (if using vLLM)
+use_vllm: true
+vllm_mode: "colocate"  # "colocate" or "server"
+vllm_server_port: 14000
+vllm_server_url: "http://localhost:14000/v1"  # Required when vllm_mode="server"
+
+# reward vLLM settings
+use_vllm_server_reward: false
+vllm_server_url_reward: null
+
+# Liger and torch compile settings
+use_liger_kernel: false
+torch_compile: false
+train_full_model: false
+shuffle_training: true

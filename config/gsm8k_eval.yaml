@@ -1,0 +1,67 @@
+# GSM8K evaluation (CoT, 5-shot)
+
+defaults:
+  - model: qwen3-4b-instruct-2507
+  - mode: inference
+  - hardware: single_gpu
+  - system_prompt: default_concise
+  - user_prompt: gsm8k_cot_5
+  - _self_
+
+experiment:
+  name: "gsm8k_eval"
+  seed: 42
+
+# Dataset configuration
+dataset:
+  type: "gsm8k"
+  dir: "openai/gsm8k"   # HF dataset id; can be overridden via CLI
+  use_modified_db: false
+
+  splits:
+    train: "train"
+    test: "test"
+    validation: "validation"
+
+  instruction_format_settings:
+    use_ambig_instruction: false
+    use_ambig_instruction_simple: false
+    use_disambiguation: false
+
+  processing_options:
+    all_correct_outputs: false
+    format_sql: false
+    data_filter: "both"
+    balance_ambiguous_questions: false
+    balance_strategy: "upsample"
+    balance_seed: 42
+
+  paths:
+    processed: "/logs/processed_datasets"
+
+  output:
+    directory: "/logs/processed_datasets"
+    filename: "gsm8k_dataset"
+    save_json: true
+
+mode:
+  pretrained_model_name_or_path: "Qwen/Qwen3-4B-Instruct-2507"
+  output_dir: "./outputs/eval_results/gsm8k"
+  output_name: "gsm8k_cot_5"
+  max_tokens: 256
+
+  # Few-shot CoT
+  fewshot_num: 5
+
+  metrics:
+    pred_file: null
+    metrics: ["mcq_accuracy"]
+    verbose: true
+
+hydra:
+  run:
+    dir: ${mode.output_dir}
+  sweep:
+    dir: ${mode.output_dir}
+    subdir: ${hydra.job.num}
+  output_subdir: .hydra

@@ -1,0 +1,27 @@
+# Gemma-3-4B-Instruct model configuration
+name_or_path: "google/gemma-3-4b-it"
+revision: "main"
+torch_dtype: "bfloat16"
+attn_implementation: "eager"
+
+# Model-specific settings
+max_model_len: 8192
+max_train_prompt_len: 8192
+max_completion_length: 1024
+
+# PEFT/LoRA settings
+peft:
+  enabled: true
+  lora_r: 64
+  lora_alpha: 16
+  lora_dropout: 0.1
+  target_modules: ["q_proj", "v_proj", "k_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  lora_bias: "none"
+  lora_task_type: "CAUSAL_LM"
+
+# Tokenizer settings
+tokenizer:
+  trust_remote_code: true
+  padding_side: "right"
+  truncation_side: "left"
+

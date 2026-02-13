@@ -1,0 +1,22 @@
+# AmbiQT ambiguous dataset configuration
+type: "ambiqt"
+dir: "/path/to/AmbiQT"
+use_modified_db: true
+
+# Split configuration
+splits:
+  train: "train"
+  test: "validation"
+  validation: "validation"
+
+# Instruction format settings
+instruction_format_settings:
+  use_disambiguation: false
+
+# Processing options
+processing_options:
+  all_correct_outputs: true
+  data_filter: "ambiguous_only"
+  balance_ambiguous_questions: false  # Set to false for ambiguous-only dataset
+  balance_strategy: "upsample"  # "upsample" (duplicate ambiguous) or "downsample" (reduce unambiguous)
+  balance_seed: 42  # Seed for reproducible random selection in downsampling

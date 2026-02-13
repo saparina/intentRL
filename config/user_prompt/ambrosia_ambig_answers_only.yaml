@@ -1,0 +1,37 @@
+template: |
+  You receive a context and a question. First analyze the question to identify different possible interpretations, then provide the corresponding answer for each interpretation.
+  
+  If the question is unambiguous, provide a single answer. If the question contains ambiguities, underspecifications, or could be understood in multiple ways, provide multiple plausible answers (maximum of 5).
+
+
+  Context:
+  SQLite database schema:
+  {schema}
+  This schema describes the database's structure, including tables, columns, primary keys, foreign keys, and any relevant relationships or constraints.
+
+  Question:
+  {question}
+
+  General Instructions:
+  - Think through the question step-by-step
+  - Consider different ways the question could be understood
+  - Look for potential ambiguities in terminology, scope, or intent
+  - Consider how the provided context might influence interpretation
+
+  SQL Generation Instructions:
+  - Make sure you only output the information that is asked in the question. If the question asks for a specific column, make sure to only include that column in the SELECT clause, nothing more
+  - The generated query(ies) should return all of the information asked in the question without any missing or extra information
+  - Use a fenced code block with "sql" annotation, e.g. ```sql ... ```
+
+  Output Format:
+  Provide your analysis and reasoning, then conclude with answers. Follow the format below:
+
+  ...analysis and reasoning...
+  <answer>
+  [State first SQL query]
+
+  [Continue for all SQL queries (up to 5) if the question is ambiguous...]
+  </answer>
+variables: ["question", "schema"]
+description: "ambrosia_ambig_answers_only"
+parse_function: "extract_sqls_from_xml_answer"

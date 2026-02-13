@@ -1,0 +1,26 @@
+template: |
+  You receive a context and a question. 
+
+  Context:
+  SQLite database schema:
+  {context}
+  This schema describes the database's structure, including tables, columns, primary keys, foreign keys, and any relevant relationships or constraints.
+
+  Question:
+  {question}
+
+  SQL Generation Instructions:
+  - Make sure you only output the information that is asked in the question. If the question asks for a specific column, make sure to only include that column in the SELECT clause, nothing more
+  - The generated query(ies) should return all of the information asked in the question without any missing or extra information
+  - Use a fenced code block with "sql" annotation, e.g. ```sql ... ```
+
+  Output Format:
+  Follow the format below:
+
+  <answer>
+  [State your SQL query]
+  </answer>
+
+description: "ambrosia_greedy"
+variables: ["context", "question"]
+parse_function: "sft_extract_sqls_from_xml_answer"

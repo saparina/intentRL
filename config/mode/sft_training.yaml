@@ -1,0 +1,57 @@
+# SFT training mode configuration
+type: "sft_training"
+seed: 42
+
+# Training hyperparameters (aligned with TRL defaults)
+learning_rate: 2.0e-05
+num_train_epochs: 3
+max_steps: -1
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 1
+eval_accumulation_steps: null
+warmup_ratio: 0.0
+weight_decay: 0.0
+
+# Optimization
+optim: "adamw_torch_fused"
+lr_scheduler_type: "linear"
+max_grad_norm: 1.0
+dataloader_pin_memory: true
+
+# Precision and checkpointing
+bf16: null
+gradient_checkpointing: true
+gradient_checkpointing_kwargs: null
+
+# IO & saving
+output_dir: "/saved-models/intentrl/models/sft_default"
+eval_strategy: "no"
+save_strategy: "steps"
+save_steps: 500
+save_total_limit: 2
+do_eval: false
+load_best_model_at_end: false
+overwrite_output_dir: true
+eval_steps: 1000
+resume_from_checkpoint: null
+train_full_model: false
+shuffle_training: true
+
+# Logging
+logging:
+  level: "info"
+  report_to: "wandb"
+  wandb_project: "intentrl_experiments"
+  wandb_run_group: "default"
+  logging_steps: 20
+  logging_strategy: "steps"
+  logging_first_step: true
+
+# SFT-specific settings
+template_name: "ambig"  # think, ddl, ambig, simple
+max_train_prompt_len: 8192
+max_prompt_length: 8192
+eval_dataset_sample_size: null
+
+

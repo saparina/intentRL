@@ -1,0 +1,46 @@
+defaults:
+  # Dataset configuration
+  - dataset: abgcoqa_both
+  # Model configuration
+  - model: qwen3-4b-instruct-2507
+  # Mode configuration
+  - mode: sft_training
+  # Hardware configuration
+  - hardware: single_gpu
+  # Prompt configurations
+  - system_prompt: default_concise
+  - user_prompt: abgcoqa_ambig_sft
+  - judge_prompt: llm_as_a_judge
+  # Override with command line arguments
+  - _self_
+
+# Experiment-specific overrides
+experiment:
+  name: "abgcoqa_sft"
+
+# Dataset grouping (same as GRPO)
+dataset:
+  processing_options:
+    grouping_mode: "unambig_1_ambig_3_cycle"
+    grouping_seed: 42
+    grouping_repeats: 1
+
+# SFT mode overrides
+mode:
+  output_dir: "/saved-models/intentrl/models/intentrl_abgcoqa/sft_${now:%Y%m%d_%H%M%S}"
+  template_name: "abgcoqa"
+  train_full_model: true
+
+  # Logging settings
+  logging:
+    wandb_project: "abgcoqa_sft"
+    wandb_run_group: "sft"
+  # Hydra configuration
+
+hydra:
+  run:
+    dir: ${mode.output_dir}
+  sweep:
+    dir: ${mode.output_dir}
+    subdir: ${hydra.job.num}
+  output_subdir: .hydra

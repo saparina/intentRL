@@ -1,0 +1,14 @@
+template: |
+  {fewshot_examples}
+  Question:
+  {question}
+  Options:
+  {options_block}
+  First, think step by step to decide which option is correct.
+  At the very end, on a new line, output your final choice in the form:
+  Answer: \boxed{{X}}
+
+description: "mmlu_cot_5"
+variables: ["fewshot_examples", "question", "options_block"]
+parse_function: "extract_boxed_answer"
+

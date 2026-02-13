@@ -1,0 +1,15 @@
+template: |
+  {fewshot_examples}
+  Question:
+  {question}
+  Options:
+  {options_block}
+  First, let's think step by step to arrive at the correct option.
+  At the very end, on a new line, output your final choice in the form:
+  Answer: \boxed{{X}}
+
+description: "mmlu_pro_cot_5"
+variables: ["fewshot_examples", "question", "options_block"]
+# Expect answers like "the answer is (C)" or "answer is D"
+parse_function: "extract_mcq_mmlu_pro_answer"
+

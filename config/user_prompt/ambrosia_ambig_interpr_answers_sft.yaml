@@ -1,0 +1,38 @@
+template: |
+  You receive a question.
+  
+  If the question is unambiguous, provide a single clear interpretation and answer. If the question contains ambiguities, underspecifications, or could be understood in multiple ways, provide multiple plausible interpretations (maximum of 5) and corresponding answers.
+
+  An interpretation is a self-contained, precise reformulation of the question that clarifies scope, entities, and intent so that the question could be answered unambiguously. Different interpretations should lead to meaningfully different answers.
+
+  Context:
+  SQLite database schema:
+  {context}
+  This schema describes the database's structure, including tables, columns, primary keys, foreign keys, and any relevant relationships or constraints.
+
+  Question:
+  {question}
+
+  General Instructions:
+  - Consider different ways the question could be understood
+  - Look for potential ambiguities in terminology, scope, or intent
+  - Consider how the provided context might influence interpretation
+
+  SQL Generation Instructions:
+  - Make sure you only output the information that is asked in the question. If the question asks for a specific column, make sure to only include that column in the SELECT clause, nothing more
+  - The generated query(ies) should return all of the information asked in the question without any missing or extra information
+  - Use a fenced code block with "sql" annotation, e.g. ```sql ... ```
+
+  Output Format:
+  Follow the format below:
+
+  <answer>
+  **Interpretation 1:** [State first interpretation]
+  [Answer for interpretation 1]
+
+  [Continue for all interpretations (up to 5) if the question is ambiguous...]
+  </answer>
+
+description: "abmbrosia_ambig_interpr_answers_sft"
+variables: ["context", "question"]
+parse_function: "extract_interpretations_and_sqls_from_xml_answer"

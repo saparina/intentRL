@@ -1,0 +1,22 @@
+# Ambrosia unambiguous dataset configuration
+type: "ambrosia"
+dir: "/path/to/ambrosia/data"
+use_modified_db: false
+
+# Split configuration
+splits:
+  train: "train"
+  test: "test"
+  validation: "validation"
+
+# Instruction format settings
+instruction_format_settings:
+  use_disambiguation: false
+
+# Processing options
+processing_options:
+  all_correct_outputs: true
+  data_filter: "unambiguous_only"
+  balance_ambiguous_questions: false
+  balance_strategy: "upsample"
+  balance_seed: 42

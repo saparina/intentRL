@@ -1,0 +1,33 @@
+template: |
+  You receive a context and a question. First analyze the question to identify different possible interpretations, then provide the corresponding answer for each interpretation.
+  
+  If the question is unambiguous, provide a single answer. If the question contains ambiguities, underspecifications, or could be understood in multiple ways, provide multiple plausible answers (maximum of 5).
+
+  Context:
+  {context}
+
+  Question:
+  {question}
+
+  General Instructions:
+  - Think through the question step-by-step
+  - Consider different ways the question could be understood
+  - Look for potential ambiguities in terminology, scope, or intent
+  - Consider how the provided context might influence interpretation
+
+  Answer Generation Instructions:
+  - Provide direct, concise answers based on the given context. Keep your answers short and to the point.
+  - Do not include any other text or explanation in the lines that contain the answers.
+
+  Output Format:
+  Provide your analysis and reasoning, then conclude with answers. Follow the format below:
+
+  ...analysis and reasoning...
+  <answer>
+  Answer 1: [State first answer]
+
+  [Continue for all answers (up to 5) if the question is ambiguous...]
+  </answer>
+variables: ["question", "context"]
+description: "abgcoqa_ambig_answers_only"
+parse_function: "extract_answers_from_xml_answer"

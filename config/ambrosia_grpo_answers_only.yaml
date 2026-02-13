@@ -1,0 +1,72 @@
+defaults:
+  # Dataset configuration
+  - dataset: ambrosia_both
+  # Model configuration
+  - model: qwen3-4b-instruct-2507
+  # Mode configuration
+  - mode: grpo_training
+  # Hardware configuration
+  - hardware: single_gpu
+  # Prompt configurations
+  - system_prompt: default_concise
+  - user_prompt: ambrosia_ambig_answers_only
+  # Override with command line arguments
+  - _self_
+
+# Experiment-specific overrides
+experiment:
+  name: "ambrosia_grpo_answers_only"
+
+# Override dataset processing to enable grouping
+dataset:
+  processing_options:
+    grouping_mode: "unambig_1_ambig_3_cycle"
+    grouping_seed: 42
+    # grouping_repeats: 5
+    # grouping_end_after_all_unambig: true
+
+# GRPO-specific settings
+mode:
+  output_dir: "/saved-models/intentrl/models/intentrl_ambrosia/grpo_answers_only_${now:%Y%m%d_%H%M%S}"
+  reward_funcs: ["e2e_recall_precision_mixed_reward"]
+  allfound_reward_model_name: "Qwen/Qwen3-4B-Instruct-2507"
+  template_name: "ambig"
+  train_full_model: true
+
+  num_train_epochs: 5
+  # learning_rate: 3.0e-06
+  eval_steps: 100
+  save_steps: 400
+  save_total_limit: 3
+  max_completion_length: 2500
+
+  loss_type: "dapo"
+  mask_truncated_completions: true
+  lr_scheduler_type: "linear"
+  optim: "adamw_torch_fused"
+  learning_rate: 5e-7
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+
+  use_liger_kernel: true
+
+  # Interpretations control
+  use_interpretations: true
+  max_interpretations: 5
+  check_answer_structure: true
+  min_reasoning: 100
+  interpretations_extraction_mode: "hard"
+
+  # Logging settings
+  logging:
+    wandb_project: "intentrl_ambrosia_grpo"
+    wandb_run_group: "answers_only"
+  # Hydra configuration
+
+hydra:
+  run:
+    dir: ${mode.output_dir}
+  sweep:
+    dir: ${mode.output_dir}
+    subdir: ${hydra.job.num}
+  output_subdir: .hydra

@@ -1,0 +1,9 @@
+# Single GPU hardware configuration
+type: "single_gpu"
+
+# GPU settings
+gpu:
+  device: "cuda:0"
+  memory_utilization: 0.95
+  tensor_parallel_size: 1
+  max_lora_rank: 64

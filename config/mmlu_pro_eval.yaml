@@ -1,0 +1,67 @@
+# MMLU-Pro evaluation (CoT, 5-shot)
+
+defaults:
+  - model: qwen3-4b-instruct-2507
+  - mode: inference
+  - hardware: single_gpu
+  - system_prompt: default_concise
+  - user_prompt: mmlu_pro_cot_5
+  - _self_
+
+experiment:
+  name: "mmlu_pro_eval"
+  seed: 42
+
+dataset:
+  type: "mmlu_pro"
+  dir: "TIGER-Lab/MMLU-Pro"      # HF dataset id; can be overridden via CLI
+  use_modified_db: false
+
+  splits:
+    train: "validation"          # optional; primarily used if you ever train
+    test: "test"
+    validation: "validation"
+
+  instruction_format_settings:
+    use_ambig_instruction: false
+    use_ambig_instruction_simple: false
+    use_disambiguation: false
+
+  processing_options:
+    all_correct_outputs: false
+    format_sql: false
+    data_filter: "both"
+    balance_ambiguous_questions: false
+    balance_strategy: "upsample"
+    balance_seed: 42
+
+  paths:
+    processed: "/logs/processed_datasets"
+
+  output:
+    directory: "/logs/processed_datasets"
+    filename: "mmlu_pro_dataset"
+    save_json: true
+
+mode:
+  pretrained_model_name_or_path: "Qwen/Qwen3-4B-Instruct-2507"
+  output_dir: "./outputs/eval_results/mmlu_pro"
+  output_name: "mmlu_pro_cot_5"
+  max_tokens: 256
+
+  # Few-shot CoT
+  fewshot_num: 5
+
+  metrics:
+    pred_file: null
+    metrics: ["mcq_accuracy"]
+    verbose: true
+
+hydra:
+  run:
+    dir: ${mode.output_dir}
+  sweep:
+    dir: ${mode.output_dir}
+    subdir: ${hydra.job.num}
+  output_subdir: .hydra
+

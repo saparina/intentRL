@@ -1,0 +1,66 @@
+defaults:
+  # Dataset configuration
+  - dataset: abgcoqa_both
+  # Model configuration
+  - model: qwen3-4b-instruct-2507
+  # Mode configuration
+  - mode: grpo_training
+  # Hardware configuration
+  - hardware: single_gpu
+  # Prompt configurations
+  - system_prompt: default_concise
+  - user_prompt: abgcoqa_ambig
+  - judge_prompt: llm_as_a_judge
+  # Override with command line arguments
+  - _self_
+
+# Experiment-specific overrides
+experiment:
+  name: "abgcoqa_no_grouping"
+
+
+# GRPO-specific settings
+mode: 
+  output_dir: "/saved-models/intentrl/models/intentrl_abgcoqa/grpo_no_grouping_${now:%Y%m%d_%H%M%S}"
+  reward_funcs: ["abgcoqa_e2e_mixed_nonoverlap_f1_reward"]
+  allfound_reward_model_name: "Qwen/Qwen3-4B-Instruct-2507"
+  template_name: "abgcoqa"
+  train_full_model: true
+
+  num_train_epochs: 5
+  # learning_rate: 3.0e-06
+  eval_steps: 100
+  save_steps: 400
+  save_total_limit: 3
+  max_completion_length: 2500
+
+  loss_type: "dapo"
+  mask_truncated_completions: true
+  lr_scheduler_type: "linear"
+  optim: "adamw_torch_fused"
+  learning_rate: 5e-7
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+
+  use_liger_kernel: true
+
+  # Interpretations control
+  use_interpretations: true
+  max_interpretations: 5
+  check_answer_structure: true
+  min_reasoning: 100
+  interpretations_extraction_mode: "hard"
+
+  # Logging settings
+  logging:
+    wandb_project: "intentrl_abgcoqa_grpo"
+    wandb_run_group: "no_grouping"
+  # Hydra configuration
+
+hydra:
+  run:
+    dir: ${mode.output_dir}
+  sweep:
+    dir: ${mode.output_dir}
+    subdir: ${hydra.job.num}
+  output_subdir: .hydra

@@ -1,0 +1,24 @@
+# Qwen3-4B-Instruct-2507 model configuration
+name_or_path: "Qwen/Qwen3-4B-Instruct-2507"
+revision: "main"
+torch_dtype: "bfloat16"
+attn_implementation: "flash_attention_2"
+
+# Model-specific settings
+max_model_len: 8192
+max_train_prompt_len: 8192
+max_completion_length: 1024
+
+# PEFT/LoRA settings
+peft:
+  enabled: false
+  lora_r: 64
+  lora_alpha: 16
+  lora_dropout: 0.1
+  target_modules: ["q_proj", "v_proj", "k_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  
+# Tokenizer settings
+tokenizer:
+  trust_remote_code: true
+  padding_side: "right"
+  truncation_side: "left"

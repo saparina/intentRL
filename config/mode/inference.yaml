@@ -1,0 +1,37 @@
+# Inference mode configuration
+type: "inference"
+
+# Model and generation settings
+pretrained_model_name_or_path: null  # Set via experiment config or CLI override
+
+# Generation parameters
+seed: 42
+n: 1
+max_tokens: 4096
+
+# Prompt settings
+user_prompt: interpretations_constrain_list
+
+# Output
+output_name: "results"
+output_dir: "./outputs/inference_results"
+
+# Metrics configuration for evaluation
+metrics:
+  pred_file: null  # Path to predictions file (required for loading prediction results)
+  metrics: ["ambrosia_ambig"]  # List of metrics to compute
+  use_all_gold_outputs: true  # If true, use all gold outputs; if false, use only the first one
+  num_cpus: 4  # Number of CPU cores to use for parallel metric computation
+  timeout: 30  # Timeout in seconds for SQL execution during metric computation
+  verbose: false  # If true, show detailed examples where recall != 1
+
+# Wandb logging configuration
+wandb:
+  enabled: false  # Set to true to enable wandb logging
+  project: "intentrl_benchmarks"
+
+# Judge model and server/local settings
+judge_model: "Qwen/Qwen3-4B-Instruct-2507"
+judge_max_tokens: 50
+judge_temperature: 0.0
+judge_top_p: 1.0

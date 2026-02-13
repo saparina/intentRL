@@ -1,0 +1,36 @@
+template: |
+  You receive a context and a question. First analyze the question to identify different possible interpretations, then provide the corresponding answer for each interpretation.
+  
+  If the question is unambiguous, provide a single clear interpretation and answer. If the question contains ambiguities, underspecifications, or could be understood in multiple ways, provide multiple plausible interpretations (maximum of 5) and corresponding answers.
+
+  An interpretation is a self-contained, precise reformulation of the question that clarifies scope, entities, and intent so that the question could be answered unambiguously. Different interpretations should lead to meaningfully different answers.
+
+  Context:
+  {context}
+
+  Question to interpret and answer:
+  {question}
+
+  General Instructions:
+  - Think through the question step-by-step
+  - Consider different ways the question could be understood
+  - Look for potential ambiguities in terminology, scope, or intent
+  - Consider how the provided context might influence interpretation
+
+  Answer Generation Instructions:
+  - Provide direct, concise answers based on the given context. Keep your answers short and to the point.
+  - Do not include any other text or explanation in the lines that contain the answers.
+
+  Output Format:
+  Provide your analysis and reasoning, then conclude with interpretations and answers. Follow the format below:
+
+  ...analysis and reasoning...
+  <answer>
+  **Interpretation 1:** [State first interpretation]
+  [Answer for interpretation 1]
+
+  [Continue for all interpretations (up to 5) if the question is ambiguous...]
+  </answer>
+variables: ["question", "context"]
+description: "abgcoqa_ambig"
+parse_function: "extract_interpretations_and_answers_from_xml_answer"

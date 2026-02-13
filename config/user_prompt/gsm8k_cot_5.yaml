@@ -1,0 +1,14 @@
+template: |
+  {fewshot_examples}
+  Question:
+  {question}
+  Options:
+  {options_block}
+  First, think step by step to solve the problem correctly.
+  At the very end, on a new line, output your final numeric or symbolic answer in the form:
+  Answer: \boxed{{FINAL_ANSWER}}
+
+description: "gsm8k_cot_5"
+variables: ["fewshot_examples", "question", "options_block"]
+parse_function: "extract_boxed_answer"
+

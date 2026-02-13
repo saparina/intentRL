@@ -1,0 +1,40 @@
+defaults:
+  # Dataset configuration
+  - dataset: ambrosia_both
+  # Model configuration
+  - model: gemma3_4b_instruct
+  # Mode configuration
+  - mode: sft_training
+  # Hardware configuration
+  - hardware: single_gpu
+  # Prompt configurations
+  - system_prompt: default_concise
+  - user_prompt: ambrosia_ambig_interpr_answers_sft
+  # Override with command line arguments
+  - _self_
+
+# Experiment-specific overrides
+experiment:
+  name: "ambrosia_sft_text2sql_interpr_answers_gemma3"
+
+# Dataset grouping (same as GRPO)
+dataset:
+  processing_options:
+    grouping_mode: "unambig_1_ambig_3_cycle"
+    grouping_seed: 42
+    grouping_repeats: 1
+
+# SFT mode overrides (keeps most defaults from mode/sft_training.yaml)
+mode:
+  output_dir: "/saved-models/intentrl/models/intentrl_ambrosia/sft_text2sql_interpr_answers_gemma3_${now:%Y%m%d_%H%M%S}"
+  template_name: "ambig"
+  save_total_limit: 1
+
+# Hydra configuration
+hydra:
+  run:
+    dir: ${mode.output_dir}
+  sweep:
+    dir: ${mode.output_dir}
+    subdir: ${hydra.job.num}
+  output_subdir: .hydra

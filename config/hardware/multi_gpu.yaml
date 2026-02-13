@@ -1,0 +1,9 @@
+# Multi-GPU hardware configuration
+type: "multi_gpu"
+
+# GPU settings
+gpu:
+  device: "cuda"
+  memory_utilization: 0.95
+  tensor_parallel_size: 4
+  max_lora_rank: 64

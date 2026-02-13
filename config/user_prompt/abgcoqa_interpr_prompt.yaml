@@ -1,0 +1,14 @@
+template: | 
+  You receive an ambiguous question, context, and answer. You need to generate the interpretation (disambiguation) correspoding to the answer. An interpretation is a self-contained, precise reformulation of the question that clarifies scope, entities, and intent so that the question could be answered unambiguously. Do not include any other text or explanation except the interpretation.
+  
+  Context:
+  {context}
+
+  Ambiguous question:
+  {question}
+
+  Answer: {output}
+  Interpretation:
+description: "abgcoqa_interpr_prompt"
+variables: ["question", "context", "output"]
+parse_function: "extract_interpretations_plain"

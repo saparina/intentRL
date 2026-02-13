@@ -1,0 +1,23 @@
+template: |
+  You receive a context and a question. 
+
+  Context:
+  {context}
+
+  Question to answer:
+  {question}
+
+  Answer Generation Instructions:
+  - Provide direct, concise answers based on the given context. Keep your answers short and to the point.
+  - Do not include any other text or explanation in the lines that contain the answers.
+
+  Output Format:
+  Follow the format below:
+
+  <answer>
+  [State your answer]
+  </answer>
+
+description: "abgcoqa_greedy"
+variables: ["context", "question"]
+parse_function: "sft_extract_answers_from_xml_answer"

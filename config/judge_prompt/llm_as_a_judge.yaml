@@ -1,0 +1,48 @@
+template: | 
+  You need to check whether the prediction of a question-answering system to a question is correct. You should make the judgment based on a ground truth answer provided to you. Your response should be "correct" if the prediction is correct or "incorrect" if the prediction is wrong.
+
+  Question: Who authored The Taming of the Shrew?
+  Ground truth: ["William Shakespeare", "Shakespeare"]
+  Prediction: W Shakespeare
+  Correctness: correct
+
+  Question: Who authored The Taming of the Shrew?
+  Ground truth: ["William Shakespeare", "Shakespeare"]
+  Prediction: Roma Shakespeare
+  Correctness: incorrect
+
+  Question: What country is Maharashtra Metro Rail Corporation Limited
+  located in?
+  Ground truth: ["India", "Republic of India"]
+  Prediction: Maharashtra
+  Correctness: incorrect
+
+  Question: What's the job of Song Kang-ho in Parasite (2019)?
+  Ground truth: ["actor"]
+  Prediction: He plays the role of Kim Ki-taek, the patriarch of the Kim
+  family.
+  Correctness: correct
+
+  Question: Which era did Michael Oakeshott belong to?
+  Ground truth: ["20th-century philosophy"]
+  Prediction: 20th century.
+  Correctness: correct
+
+  Question: Edward Tise (known for Full Metal Jacket (1987)) is in what
+  department?
+  Ground truth: ["sound department"]
+  Prediction: 2nd Infantry Division, United States Army
+  Correctness: incorrect
+
+  Question: What wine region is Finger Lakes AVA a part of?
+  Ground truth: ["New York wine"]
+  Prediction: Finger Lakes AVA
+  Correctness: incorrect
+
+  Question: {question}
+  Ground truth: {gold_answer}
+  Prediction: {output}
+  Correctness:
+description: "llm_as_a_judge"
+variables: ["question", "gold_answer", "output"]
+parse_function: "extract_correctness"

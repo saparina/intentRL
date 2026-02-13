@@ -1,0 +1,32 @@
+template: |
+  You receive a context and a question. 
+
+  If the question is unambiguous, provide a single answer. If the question contains ambiguities, underspecifications, or could be understood in multiple ways, provide multiple plausible answers (maximum of 5).
+
+  Context:
+  {context}
+
+  Question to answer:
+  {question}
+
+  General Instructions:
+  - Consider different ways the question could be understood
+  - Look for potential ambiguities in terminology, scope, or intent
+  - Consider how the provided context might influence interpretation
+
+  Answer Generation Instructions:
+  - Provide direct, concise answers based on the given context. Keep your answers short and to the point.
+  - Do not include any other text or explanation in the lines that contain the answers.
+
+  Output Format:
+  Follow the format below:
+
+  <answer>
+  **Answer 1:** [State first answer]
+
+  [Continue for all answers (up to 5) if the question is ambiguous...]
+  </answer>
+
+description: "abgcoqa_ambig_sft"
+variables: ["context", "question"]
+parse_function: "sft_extract_answers_from_xml_answer"
